@@ -3,7 +3,6 @@ package com.bank.view;
 import com.bank.controller.AccountController;
 import com.bank.controller.TransactionController;
 import com.bank.model.Account;
-import com.bank.model.AccountType;
 import com.bank.model.Customer;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -11,7 +10,6 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -79,14 +77,12 @@ public class AccountView {
         table.getColumns().add(column("Type", 130, Account::getAccountType, false));
         table.getColumns().add(column("Balance", 160, a -> Format.money(a.getBalance()), true));
         table.getColumns().add(column("Date opened", 130, a -> Format.date(a.getDateOpened()), false));
-        table.setPlaceholder(new Label("You have no accounts yet. Click \"Open account\"."));
+        table.setPlaceholder(new Label("You have no accounts yet. Please ask the bank administrator to open one."));
         VBox.setVgrow(table, Priority.ALWAYS);
 
         Button deposit = new Button("Deposit");
         Button withdraw = new Button("Withdraw");
         Button statement = new Button("Statement");
-        Button open = new Button("Open account");
-        open.setStyle("-fx-background-color: #0b3d66; -fx-text-fill: white; -fx-font-weight: bold;");
 
         // These need an account to be selected in the table.
         for (Button b : new Button[] {deposit, withdraw, statement}) {
@@ -95,11 +91,8 @@ public class AccountView {
         deposit.setOnAction(e -> doDeposit());
         withdraw.setOnAction(e -> doWithdraw());
         statement.setOnAction(e -> doStatement());
-        open.setOnAction(e -> doOpenAccount());
 
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox buttons = new HBox(8, deposit, withdraw, statement, spacer, open);
+        HBox buttons = new HBox(8, deposit, withdraw, statement);
         buttons.setAlignment(Pos.CENTER_LEFT);
 
         VBox centre = new VBox(12, totalLabel, table, buttons);
@@ -184,33 +177,6 @@ public class AccountView {
                     accountController.getStatement(customer.getCustomerId(), account.getAccountNumber()));
         } catch (RuntimeException ex) {
             showError(ex.getMessage());
-        }
-    }
-
-    private void doOpenAccount() {
-        ChoiceBox<AccountType> type = new ChoiceBox<>(
-                FXCollections.observableArrayList(AccountType.values()));
-        type.setValue(AccountType.SAVINGS);
-        TextField deposit = new TextField();
-        deposit.setPromptText("Opening deposit (BWP)");
-        TextField employer = new TextField();
-        employer.setPromptText("Cheque accounts only");
-        TextField employerAddress = new TextField();
-        employerAddress.setPromptText("Cheque accounts only");
-        employer.disableProperty().bind(type.valueProperty().isNotEqualTo(AccountType.CHEQUE));
-        employerAddress.disableProperty().bind(type.valueProperty().isNotEqualTo(AccountType.CHEQUE));
-
-        boolean ok = new FormDialog("Open a new account", "Open account", () ->
-                accountController.openAccount(customer.getCustomerId(), type.getValue(),
-                        deposit.getText(), employer.getText(), employerAddress.getText()))
-                .addRow("Account type", type)
-                .addRow("Opening deposit", deposit)
-                .addRow("Employer name", employer)
-                .addRow("Employer address", employerAddress)
-                .showAndWait();
-        if (ok) {
-            refresh();
-            showSuccess("Account opened.");
         }
     }
 
