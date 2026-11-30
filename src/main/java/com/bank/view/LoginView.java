@@ -33,7 +33,7 @@ public class LoginView {
         Label subtitle = new Label("Sign in to your accounts");
         subtitle.setStyle("-fx-text-fill: #555555;");
 
-        idField.setPromptText("Customer ID (for example C001)");
+        idField.setPromptText("");
         pinField.setPromptText("PIN");
 
         Button loginButton = new Button("Log in");
@@ -47,7 +47,7 @@ public class LoginView {
         message.setStyle("-fx-text-fill: #b00020;");
         message.setWrapText(true);
 
-        Label hint = new Label("Sample customers: C001 to C010, PIN 1234\nBank administrator: ID ADMIN");
+        Label hint = new Label("");
         hint.setStyle("-fx-text-fill: #888888; -fx-font-size: 11px;");
 
         loginButton.setOnAction(e -> {
