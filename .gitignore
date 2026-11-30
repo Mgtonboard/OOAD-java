@@ -331,4 +331,6 @@ ASALocalRun/
 
 *.DS_Store
 
-target
+targettarget/
+data/
+*.class

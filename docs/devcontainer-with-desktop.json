@@ -1,0 +1,31 @@
+{
+    "name": "Java",
+    "image": "mcr.microsoft.com/devcontainers/java:3-25-trixie",
+
+    "features": {
+        "ghcr.io/devcontainers/features/java:1": {
+            "version": "none",
+            "installMaven": "true",
+            "mavenVersion": "3.10.0",
+            "installGradle": "false"
+        },
+        "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    },
+
+    "forwardPorts": [6080],
+    "portsAttributes": {
+        "6080": { "label": "Desktop (noVNC)", "onAutoForward": "notify" }
+    },
+
+    "customizations": {
+        "vscode": {
+            "settings": {},
+            "extensions": [
+                "streetsidesoftware.code-spell-checker",
+                "vscjava.vscode-java-pack"
+            ]
+        }
+    },
+
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libgtk-3-0 libxxf86vm1 libgl1 libxtst6 libasound2t64 || true"
+}
