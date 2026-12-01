@@ -1,4 +1,4 @@
--- Banking System database schema (aligned with the Part A class diagram)
+
 -- Customer 1 ---- * Account 1 ---- * Transaction
 
 CREATE TABLE customers (
